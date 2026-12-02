@@ -1,0 +1,23 @@
+{
+  "version": "2026-11-27",
+  "source": "https://www.bnr.ro/24405-ric-partea-i (Registrul instituțiilor de credit, Secțiunea I - Bănci, persoane juridice române)",
+  "items": [
+    {"denumire": "Banca Română de Credite și Investiții S.A.", "cui": "1596646", "nrRegCom": "J40/456/1991", "logo": "banci/Banca_Romana_de_Credite_si_Investitii.png", "observatii": "Până la 19.02.1996 a funcționat sub denumirea „Banca pentru Mica Industrie și Liberă Inițiativă” S.A.; până la 23.04.2007 „MINDBANK” S.A.; până la 13.03.2014 „ATE Bank România” S.A."},
+    {"denumire": "BRD - Groupe Société Générale S.A.", "cui": "361579", "nrRegCom": "J1991000608402", "logo": "banci/Societe_Generale.png", "observatii": "Până la 10.06.2004 a funcționat sub denumirea „Banca Română pentru Dezvoltare” S.A."},
+    {"denumire": "Banca Comercială Română S.A.", "cui": "361757", "nrRegCom": "J1991000090407", "logo": "banci/BCR_Banca.png", "observatii": "La 21.10.1999 a fuzionat prin absorbție cu Banca Română de Comerț Exterior (Bancorex) S.A."},
+    {"denumire": "Raiffeisen Bank S.A.", "cui": "361820", "nrRegCom": "J1991000044406", "logo": "banci/Raiffeisen.png", "observatii": "Până la 17.08.2001 „Banca Agricolă” S.A.; 2001–2002 „Banca Agricolă - Raiffeisen” S.A.; la 26.06.2002 a fuzionat prin absorbție cu Raiffeisenbank (România) S.A."},
+    {"denumire": "UniCredit Bank S.A.", "cui": "361536", "nrRegCom": "J1991007706408", "logo": "banci/UniCredit.png", "observatii": "Fosta Banca Comercială „Ion Țiriac” S.A.; fuziuni cu HVB Bank România (2006) și UniCredit România (2007); fostă „UniCredit Țiriac Bank” până la 18.08.2015; la 15.08.2025 a fuzionat prin absorbție cu Alpha Bank România S.A."},
+    {"denumire": "Exim Banca Românească S.A.", "cui": "361560", "nrRegCom": "J1992008799402", "logo": "banci/EximBank.png", "observatii": "La 31.12.2022 a fuzionat prin absorbție cu Banca Românească S.A.; fostă „EximBank” până la 15.05.2023."},
+    {"denumire": "Banca Transilvania S.A.", "cui": "5022670", "nrRegCom": "J1993004155124", "logo": "banci/Banca_Transilvania.jpg", "observatii": "A absorbit prin fuziune Volksbank România (2015), Bancpost (2018) și OTP Bank România (28.02.2025)."},
+    {"denumire": "Banca Comercială Intesa Sanpaolo România S.A.", "cui": "8145422", "nrRegCom": "J2015002449405", "logo": "banci/Intesa_Sanpaolo.png", "observatii": "Fostă „Banca Comercială West Bank” S.A., apoi „Banca Comercială Sanpaolo IMI Bank România” S.A. (până la 13.01.2008); la 31.10.2025 a fuzionat prin absorbție cu First Bank S.A."},
+    {"denumire": "Libra Internet Bank S.A.", "cui": "8119644", "nrRegCom": "J1996000334403", "logo": "banci/Libra_Bank.png", "observatii": "Fostă „Banca Română pentru Relansare Economică” S.A., apoi „Banca Română pentru Relansare Economică - Libra Bank” S.A."},
+    {"denumire": "Salt Bank S.A.", "cui": "10318789", "nrRegCom": "J1998002416408", "logo": "banci/Salt_Bank.png", "observatii": "Fostă „Romanian International Bank” S.A. (până la 2015), apoi „Idea Bank” S.A. (până la 20.11.2023)."},
+    {"denumire": "Vista Bank (România) S.A.", "cui": "10556861", "nrRegCom": "J1998004436402", "logo": "banci/Vista_Bank.png", "observatii": "Fostă BNP-Dresdner Bank, Egnatia Bank, apoi Marfin Bank (2008-2019); la 01.10.2022 a fuzionat prin absorbție cu Credit Agricole Bank România S.A."},
+    {"denumire": "Patria Bank S.A.", "cui": "11447021", "nrRegCom": "J2016009252405", "logo": "banci/Patria_Bank.png", "observatii": "Fostă „Banca Comercială Carpatica” S.A.; la 02.05.2017 a fuzionat prin absorbție cu Patria Bank S.A."},
+    {"denumire": "CEC Bank S.A.", "cui": "361897", "nrRegCom": "J1997000155405", "logo": "banci/CEC_Bank.png", "observatii": "Fostă Casa de Economii și Consemnațiuni C.E.C. S.A. (până la 07.05.2008)."},
+    {"denumire": "ProCredit Bank S.A.", "cui": "14622194", "nrRegCom": "J2002003762400", "logo": "banci/ProCredit_Bank.png", "observatii": "Fostă „Banca de Microfinanțare MIRO” S.A. (până la 09.12.2004)."},
+    {"denumire": "Credex Bank S.A.", "cui": "16489311", "nrRegCom": "J2004000812236", "logo": "banci/Credex_Bank.png", "observatii": "Fostă „Porsche Bank România” S.A. (până la 04.07.2024)."},
+    {"denumire": "Garanti Bank S.A.", "cui": "25394008", "nrRegCom": "J2009004429408", "logo": "banci/Garanti_Bank.png", "observatii": "Fostă „GE Garanti Bank” S.A. (până la 10.12.2010)."},
+    {"denumire": "Techventures Bank S.A.", "cui": "25263452", "nrRegCom": "J2009003215400", "logo": "banci/Techventures_Bank.png", "observatii": "Fostă „Banca Comercială Feroviară” S.A. (până la 11.12.2020)."}
+  ]
+}
