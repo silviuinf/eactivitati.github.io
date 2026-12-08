@@ -1707,7 +1707,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       const box = document.getElementById('premiumBox');
       if (!box) return;
       const on = isPremium();
-      box.hidden = true;
+      box.hidden = false;
       box.classList.toggle('is-premium', on);
       box.querySelectorAll('.premium-offer, #premiumBtn, #premiumMsg').forEach(e => { e.hidden = on; });
       const ok = document.getElementById('premiumOk'); if (ok) ok.hidden = !on;
@@ -1722,7 +1722,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
     updatePremiumBox();
 
     window.__caenCheckLimit = function(){
-      return { allowed: true };
+      if (isPremium()) return { allowed: true };
       const now = Date.now();
       const recent = getTimes().filter(t => now - t < HOUR_MS);
       if (recent.length >= FREE_LIMIT_PER_HOUR){
@@ -1734,7 +1734,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
     };
 
     window.__caenRecordConversion = function(){
-      return;
+      if (isPremium()) return;
       const now = Date.now();
       const recent = getTimes().filter(t => now - t < HOUR_MS);
       recent.push(now);
@@ -2697,6 +2697,80 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
 
 })();
 </script>
+<!-- eActivitati web: versiunea completă cumpărată cu Stripe + cod de activare (verificat în aplicație, fără internet) -->
+<style>
+.premium-code{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px}
+.premium-code label{width:100%;font-size:.85rem;opacity:.85}
+.premium-code input{flex:1 1 180px;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid var(--line,#d0d7e2);font:inherit;font-size:.85rem;background:var(--card,#fff);color:inherit}
+.premium-box.is-premium .premium-code{display:none}
+</style>
+<script>
+(function () {
+  const PUB = 'BPcLsuJbcs603fbo8_IYC71xL1hH4apoY_hOonJITKpYT3YZB9qp9XXuDThSZfURiEyhbjczrUcOvbEY9E8OXDE', BUY = 'https://buy.stripe.com/dRm5kF4Ao4l78Jv2QyaAw01';
+  const PREFIX = new TextEncoder().encode('eactivitati-premium:');
+  const TXT = {
+    ro: {offer: 'Elimină limita de 2 conversii/oră: versiunea completă, plată unică', buy: 'Cumpără versiunea completă',
+         have: 'Am un cod de activare', ph: 'Lipește codul aici', act: 'Activează', bad: 'Cod invalid. Verifică dacă l-ai copiat întreg.',
+         ok: 'Versiunea completă este activată. Mulțumim!', old: 'Telefonul nu poate verifica codul (versiune iOS prea veche). Scrie-ne la silviuinf@yahoo.com.',
+         activeText: 'Achiziție plătită. Conversii nelimitate.'},
+    en: {offer: 'Remove the 2 conversions/hour limit: full version, one-time payment', buy: 'Buy the full version',
+         have: 'I have an activation code', ph: 'Paste the code here', act: 'Activate', bad: 'Invalid code. Check that you copied all of it.',
+         ok: 'The full version is active. Thank you!', old: 'This device cannot verify the code (iOS too old). Write to silviuinf@yahoo.com.',
+         activeText: 'Purchase paid. Unlimited conversions.'}
+  };
+  const L = () => TXT[(window.__caenLang && window.__caenLang()) === 'en' ? 'en' : 'ro'];
+  const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+
+  async function valid(code) {
+    code = (code || '').replace(/\s+/g, '');
+    if (!/^[A-Za-z0-9_-]{100,104}$/.test(code)) return false;
+    const raw = unb64(code); if (raw.length !== 76) return false;
+    const msg = new Uint8Array(PREFIX.length + 12); msg.set(PREFIX); msg.set(raw.slice(0, 12), PREFIX.length);
+    const key = await crypto.subtle.importKey('raw', unb64(PUB), {name: 'ECDSA', namedCurve: 'P-256'}, false, ['verify']);
+    return crypto.subtle.verify({name: 'ECDSA', hash: 'SHA-256'}, key, raw.slice(12), msg);
+  }
+
+  const box = document.getElementById('premiumBox'), btn = document.getElementById('premiumBtn'), msg = document.getElementById('premiumMsg');
+  if (!box || !btn) return;
+  const offer = box.querySelector('.premium-offer'), okText = box.querySelector('#premiumOk span');
+  [offer, btn, okText].forEach(e => e && e.removeAttribute('data-i18n'));   // textele web, nu cele cu Google Play / reclame
+  const form = document.createElement('div');
+  form.className = 'premium-code';
+  form.innerHTML = '<label for="premiumCode"></label><input id="premiumCode" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn-secondary" id="premiumCodeBtn"></button>';
+  btn.insertAdjacentElement('afterend', form);
+  function texts() {
+    const t = L();
+    if (offer) offer.textContent = t.offer;
+    btn.textContent = t.buy;
+    if (okText) okText.textContent = t.activeText;
+    form.querySelector('label').textContent = t.have;
+    form.querySelector('input').placeholder = t.ph;
+    form.querySelector('button').textContent = t.act;
+  }
+  texts();
+  if (window.__caenOnLangChange) window.__caenOnLangChange(texts);
+  function say(text) { if (!msg) return; msg.hidden = false; msg.textContent = text; msg.classList.add('show'); setTimeout(() => msg.classList.remove('show'), 7000); }
+
+  async function activate(code, quiet) {
+    let ok = false;
+    try { ok = await valid(code); } catch (e) { if (!quiet) say(L().old); return false; }
+    if (!ok) { if (!quiet) say(L().bad); return false; }
+    try { localStorage.setItem('caen_premium_code', code.replace(/\s+/g, '')); } catch (e) {}
+    if (window.__caenSetPremium) window.__caenSetPremium(true);
+    say(L().ok);
+    return true;
+  }
+
+  btn.disabled = false;
+  btn.addEventListener('click', () => window.open(BUY, '_blank', 'noopener'));
+  form.querySelector('button').addEventListener('click', () => activate(form.querySelector('input').value));
+
+  // linkul „Deschide aplicația” de pe pagina de după plată: …/app/#cod=XXXX
+  const m = location.hash.match(/[#&]cod=([A-Za-z0-9_-]+)/);
+  if (m) activate(m[1]).then(() => history.replaceState(null, '', location.pathname + location.search));
+})();
+</script>
+
 <!-- varianta web: memorie offline + indicație de instalare pe iPhone (doar în Safari, cât aplicația nu e instalată) -->
 <style>
 #ios-install{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:flex-start;
