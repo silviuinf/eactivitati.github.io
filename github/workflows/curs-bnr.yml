@@ -1,0 +1,23 @@
+# Copie zilnică a cursului BNR în repo (curs.xml), pentru varianta web a eActivitati:
+# BNR nu permite citirea directă din browser, aplicația web citește această copie.
+# Se pune în repo-ul eactivitati.github.io la:  .github/workflows/curs-bnr.yml
+name: Curs BNR
+on:
+  schedule:
+    - cron: '30 11,14 * * 1-5'   # luni-vineri, după publicarea cursului (ora României ~13:00)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  curs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarcă cursul
+        run: curl -sSf --retry 3 https://curs.bnr.ro/nbrfxrates.xml -o curs.xml
+      - name: Salvează dacă s-a schimbat
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add curs.xml
+          git diff --cached --quiet || (git commit -m "Curs BNR" && git push)
