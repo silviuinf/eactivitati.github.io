@@ -1017,12 +1017,14 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
   let otherAppsLoaded = false;
   function loadOtherApps(){
     if (otherAppsLoaded) return; otherAppsLoaded = true;
+    // apps.json vine de pe GitHub: textele și linkurile se afișează escapate (esc nu există în acest loc)
+    const escA = v => (v == null ? '' : String(v)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const h = LANG === 'ro' ? 'Alte aplicații' : 'Other apps';
     fetch('https://silviuinf.github.io/esense-apps/apps.json').then(r => r.json()).then(data => {
       const list = (data.apps || []).filter(a => a.id !== 'eactivitati');
       document.getElementById('other-apps').innerHTML = `<h3>${h}</h3><ul>` + list.map(a => {
         const desc = a.desc[LANG] || a.desc.en || a.desc.ro || '';
-        return `<li><a href="${a.url || 'https://play.google.com/store/apps/details?id=' + a.package}" target="_blank" rel="noopener">${a.name}</a> – ${desc}</li>`;
+        return `<li><a href="${escA((/^https:\/\//.test(a.url || '') ? a.url : 'https://play.google.com/store/apps/details?id=' + encodeURIComponent(a.package || '')))}" target="_blank" rel="noopener">${escA(a.name)}</a> – ${escA(desc)}</li>`;
       }).join('') + '</ul>';
     }).catch(() => {});
   }
