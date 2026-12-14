@@ -416,10 +416,10 @@
   :root[data-theme="dark"] .special-buttons.qa .s-interz{background:#3a1c1c; color:#ff9b8a;} :root[data-theme="dark"] .special-buttons.qa .s-autor{background:#3a2f12; color:#ffcc55;}
   /* News: aceleași știri ca în ⓘ → Noutăți (news.json de pe GitHub) */
   .news-list{display:flex; flex-direction:column; gap:8px; margin:0 0 20px;}
-  .news-card{display:flex; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); font-size:0.9rem; line-height:1.45;}
-  .news-card .nd{flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:7px;}
+  .news-card{display:flex; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); font-size:0.78rem; line-height:1.45;}   /* ca descrierile plăcilor de pe Acasă (.qa small) */
+  .news-card .nd{flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:5px;}
   .news-card .nt{font-weight:700; margin-bottom:2px;} .news-card .ndate{font-size:0.75rem; color:var(--muted);}
-  .news-card a{color:var(--accent); font-weight:600; font-size:0.85rem;}
+  .news-card a{color:var(--accent); font-weight:600; font-size:0.76rem;}
   /* fișa codului */
   #sheetBg{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .2s;}
   #sheetBg.open{opacity:1; pointer-events:auto;}
@@ -509,9 +509,13 @@
   .banci-item .b-obs{font-size:0.78rem; color:var(--muted); line-height:1.4;}
   /* Linkuri */
   .linkuri-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
-  .linkuri-list a{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; color:var(--text); text-decoration:none; font-weight:600; box-shadow:var(--shadow);}
-  .linkuri-list a span.l-url{display:block; font-size:0.78rem; font-weight:400; color:var(--muted); margin-top:2px;}
+  .linkuri-list a{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:7px 14px; color:var(--text); text-decoration:none; font-weight:600; box-shadow:var(--shadow); font-size:0.92rem; line-height:1.3;}   /* ~80% din înălțimea inițială */
+  .linkuri-list a span.l-url{display:block; font-size:0.74rem; line-height:1.3; font-weight:400; color:var(--muted); margin-top:2px;}
   .linkuri-list a svg{width:18px; height:18px; flex:none; color:var(--accent);}
+  /* Linkuri: fundalul fiecărui link în culoarea etichetei secțiunii lui */
+  .lk-fiscal a{background:#fdf1e4;border-color:#f2d5b5;box-shadow:none} .lk-fiscal a svg{color:#b05a00} .lk-firme a{background:#e5f4ec;border-color:#c3e4d1;box-shadow:none} .lk-firme a svg{color:#1c7a4a} .lk-legislatie a{background:#efe9fb;border-color:#d9cbf4;box-shadow:none} .lk-legislatie a svg{color:#6a3fc2} .lk-munca a{background:#e3f3f8;border-color:#bfe1ec;box-shadow:none} .lk-munca a svg{color:#0f6e8c} .lk-achizitii a{background:#fbf5dc;border-color:#eee0a6;box-shadow:none} .lk-achizitii a svg{color:#9c7a00} .lk-extern a{background:#fbeae6;border-color:#f1cbc3;box-shadow:none} .lk-extern a svg{color:#a13d2a} .lk-statistica a{background:#e6eefb;border-color:#c6d6f3;box-shadow:none} .lk-statistica a svg{color:#2458b3} .lk-autorizatii a{background:#f8e8f1;border-color:#ebc9dc;box-shadow:none} .lk-autorizatii a svg{color:#8a3b67}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lk-fiscal a{background:#3a2612;border-color:#55381a} :root:not([data-theme="light"]) .lk-fiscal a svg{color:#ffab66} :root:not([data-theme="light"]) .lk-firme a{background:#15301f;border-color:#234a33} :root:not([data-theme="light"]) .lk-firme a svg{color:#6bdb9e} :root:not([data-theme="light"]) .lk-legislatie a{background:#261d3d;border-color:#3a2c5c} :root:not([data-theme="light"]) .lk-legislatie a svg{color:#c9a8ff} :root:not([data-theme="light"]) .lk-munca a{background:#11303a;border-color:#1c4856} :root:not([data-theme="light"]) .lk-munca a svg{color:#7fd4ec} :root:not([data-theme="light"]) .lk-achizitii a{background:#332a0c;border-color:#4d3f12} :root:not([data-theme="light"]) .lk-achizitii a svg{color:#ffd27a} :root:not([data-theme="light"]) .lk-extern a{background:#3a1c17;border-color:#552a22} :root:not([data-theme="light"]) .lk-extern a svg{color:#f08a76} :root:not([data-theme="light"]) .lk-statistica a{background:#172440;border-color:#24385f} :root:not([data-theme="light"]) .lk-statistica a svg{color:#9ec3ff} :root:not([data-theme="light"]) .lk-autorizatii a{background:#35172a;border-color:#50243f} :root:not([data-theme="light"]) .lk-autorizatii a svg{color:#e0a0c4} }
+  :root[data-theme="dark"] .lk-fiscal a{background:#3a2612;border-color:#55381a} :root[data-theme="dark"] .lk-fiscal a svg{color:#ffab66} :root[data-theme="dark"] .lk-firme a{background:#15301f;border-color:#234a33} :root[data-theme="dark"] .lk-firme a svg{color:#6bdb9e} :root[data-theme="dark"] .lk-legislatie a{background:#261d3d;border-color:#3a2c5c} :root[data-theme="dark"] .lk-legislatie a svg{color:#c9a8ff} :root[data-theme="dark"] .lk-munca a{background:#11303a;border-color:#1c4856} :root[data-theme="dark"] .lk-munca a svg{color:#7fd4ec} :root[data-theme="dark"] .lk-achizitii a{background:#332a0c;border-color:#4d3f12} :root[data-theme="dark"] .lk-achizitii a svg{color:#ffd27a} :root[data-theme="dark"] .lk-extern a{background:#3a1c17;border-color:#552a22} :root[data-theme="dark"] .lk-extern a svg{color:#f08a76} :root[data-theme="dark"] .lk-statistica a{background:#172440;border-color:#24385f} :root[data-theme="dark"] .lk-statistica a svg{color:#9ec3ff} :root[data-theme="dark"] .lk-autorizatii a{background:#35172a;border-color:#50243f} :root[data-theme="dark"] .lk-autorizatii a svg{color:#e0a0c4}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .utile-tabs button{color:#fff} :root:not([data-theme="light"]) .curs-card span, :root:not([data-theme="light"]) .banci-item .b-meta, :root:not([data-theme="light"]) .banci-item .b-obs, :root:not([data-theme="light"]) .linkuri-list a span.l-url{color:#e8edf3}
     :root:not([data-theme="light"]) .banci-cat-banci{color:#6bdb9e} :root:not([data-theme="light"]) .banci-cat-economisire{color:#7fd4ec} :root:not([data-theme="light"]) .banci-cat-cooperative{color:#ffd27a} :root:not([data-theme="light"]) .banci-cat-sucursale{color:#c9a8ff}
     :root:not([data-theme="light"]) .linkuri-cat-fiscal{color:#ffab66} :root:not([data-theme="light"]) .linkuri-cat-firme{color:#6bdb9e} :root:not([data-theme="light"]) .linkuri-cat-legislatie{color:#c9a8ff} :root:not([data-theme="light"]) .linkuri-cat-munca{color:#7fd4ec} :root:not([data-theme="light"]) .linkuri-cat-achizitii{color:#ffd27a} :root:not([data-theme="light"]) .linkuri-cat-extern{color:#f08a76} :root:not([data-theme="light"]) .linkuri-cat-statistica{color:#9ec3ff} :root:not([data-theme="light"]) .linkuri-cat-autorizatii{color:#e0a0c4} }
@@ -661,7 +665,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
 
 <nav id="bnav">
   <button type="button" data-go="home"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span data-i18n="nav.home">Acasă</span></button>
-  <button type="button" data-go="explorer"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span data-i18n="nav.sections">Secțiuni</span></button>
+  <button type="button" data-go="explorer"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span data-i18n="nav.sections">CAEN</span></button>
   <button type="button" data-go="convertor" class="fab"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span data-i18n="nav.convertor">Convertor</span></button>
   <button type="button" data-go="utile"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.2 9a3.6 3.6 0 0 0-3.2-2c-2.2 0-3.6 1.8-3.6 5s1.4 5 3.6 5a3.6 3.6 0 0 0 3.2-2"/><path d="M7 10.8h5.5M7 13.2h4.7"/></svg></span><span data-i18n="nav.utile">Utile</span></button>
   <button type="button" data-go="fav"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span data-i18n="nav.fav">Favorite</span></button>
@@ -1477,30 +1481,30 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       `;
 
       if (window.__caenSpecialRegime){
-        const specialMatches = [];
-        const seen = new Set();
+        // o singură fișă pe cod Rev.3; dacă un cod e în mai multe liste (ex. 6520: obiect unic + activități interzise),
+        // regimurile apar unul sub altul în aceeași fișă
+        const specialByCode = new Map();
         items.forEach(item => {
           if (item.status !== 'ok') return;
           item.results.forEach(r => {
             const matches = window.__caenSpecialRegime(r.rev3);
-            matches.forEach(m => {
-              const key = r.rev3 + '|' + m.cat;
-              if (seen.has(key)) return;
-              seen.add(key);
-              specialMatches.push({ rev3: r.rev3, nume: r.nume, label: m.label, legislatie: m.legislatie });
-            });
+            if (!matches.length) return;
+            if (!specialByCode.has(r.rev3)) specialByCode.set(r.rev3, { rev3: r.rev3, nume: r.nume, regimes: new Map() });
+            const entry = specialByCode.get(r.rev3);
+            matches.forEach(m => { if (!entry.regimes.has(m.cat)) entry.regimes.set(m.cat, m); });
           });
         });
+        const specialMatches = [...specialByCode.values()];
         if (specialMatches.length){
           const box = document.createElement('div');
           box.className = 'special-regime-box';
           box.innerHTML = '<div class="level-title">⚠️ ' + escapeHtml(T('special.regimeBoxTitle')) + '</div>' +
-            '<div class="special-list">' + specialMatches.map(m => `
+            '<div class="special-list">' + specialMatches.map(e => `
               <div class="special-item">
-                <span class="code">${escapeHtml(m.rev3)}</span>
+                <span class="code">${escapeHtml(e.rev3)}</span>
                 <span class="name">
-                  ${escapeHtml(m.nume)}
-                  <div class="leg">${escapeHtml(m.label)}${m.legislatie ? ' · ' + escapeHtml(m.legislatie) : ''}</div>
+                  ${escapeHtml(e.nume)}
+                  ${[...e.regimes.values()].map(m => `<div class="leg">${escapeHtml(m.label)}${m.legislatie ? ' · ' + escapeHtml(m.legislatie) : ''}</div>`).join('')}
                 </span>
               </div>`).join('') + '</div>';
           resultsEl.appendChild(box);
@@ -2197,7 +2201,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
   try {
   (function(){
     Object.assign(UI.ro, {
-      'nav.home': 'Acasă', 'nav.sections': 'Secțiuni', 'nav.convertor': 'Convertor', 'nav.fav': 'Favorite', 'nav.utile': 'Utile',
+      'nav.home': 'Acasă', 'nav.sections': 'CAEN', 'nav.convertor': 'Convertor', 'nav.fav': 'Favorite', 'nav.utile': 'Utile',
       'utile.title': 'Utile', 'utile.curs': 'Curs valutar', 'utile.banci': 'Bănci', 'utile.linkuri': 'Linkuri', 'utile.loading': 'Se încarcă…', 'utile.offline': 'Lista salvată (fără internet momentan).',
       'utile.cursDate': 'Curs BNR din {d}', 'utile.cursEmpty': 'Cursul valutar nu este disponibil momentan.',
       'utile.cursSrc': 'Sursa: Cursul de schimb (BNR)',
@@ -2211,7 +2215,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       'home.hello': 'Ce activitate cauți azi?', 'home.searchPh': 'Cod sau denumire: 6201, IT, comerț…',
       'qa.conv': 'Convertor', 'qa.convSub': 'activități economice existente', 'qa.spec': 'Activități speciale', 'qa.specSub': 'unice, principale, regim special',
       'qa.note': 'Descriere activități', 'qa.noteSub': 'completări, includeri, excluderi', 'qa.fav': 'Favorite', 'qa.favSub': 'codurile tale',
-      'news.title': 'News', 'news.all': 'Toate ({n})', 'home.rev2': 'Codul CAEN Rev.2 {c} corespunde în Rev.3:', 'home.recent': 'Căutate recent', 'home.clear': 'Șterge', 'home.allResults': 'Toate rezultatele în Secțiuni ({n})',
+      'news.title': 'News', 'news.all': 'Toate ({n})', 'home.rev2': 'Codul CAEN Rev.2 {c} corespunde în Rev.3:', 'home.recent': 'Căutate recent', 'home.clear': 'Șterge', 'home.allResults': 'Toate rezultatele în CAEN ({n})',
       'upd.title': 'Versiune nouă disponibilă', 'upd.go': 'Actualizează', 'upd.skip': 'Omite',
       'upd.text': 'Versiunea {v} a aplicației eActivitati este disponibilă în Google Play.',
       'fav.copy': 'Copiază lista', 'fav.share': 'Trimite', 'fav.copied': 'Copiat!', 'fav.copiedShare': 'Lista a fost copiată; o poți lipi în mesaj.',
@@ -2221,7 +2225,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       'sheet.section': 'Secțiunea', 'sheet.division': 'Diviziunea', 'sheet.group': 'Grupa', 'sheet.special': 'Regim special'
     });
     Object.assign(UI.en, {
-      'nav.home': 'Home', 'nav.sections': 'Sections', 'nav.convertor': 'Converter', 'nav.fav': 'Favorites', 'nav.utile': 'Useful',
+      'nav.home': 'Home', 'nav.sections': 'CAEN', 'nav.convertor': 'Converter', 'nav.fav': 'Favorites', 'nav.utile': 'Useful',
       'utile.title': 'Useful', 'utile.curs': 'Exchange rate', 'utile.banci': 'Banks', 'utile.linkuri': 'Links', 'utile.loading': 'Loading…', 'utile.offline': 'Saved list (no internet right now).',
       'utile.cursDate': 'BNR rate from {d}', 'utile.cursEmpty': 'The exchange rate is not available right now.',
       'utile.cursSrc': 'Source: Exchange rate (BNR)',
@@ -2235,7 +2239,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       'home.hello': 'Which activity are you looking for?', 'home.searchPh': 'Code or name: 6201, IT, retail…',
       'qa.conv': 'Converter', 'qa.convSub': 'existing economic activities', 'qa.spec': 'Special activities', 'qa.specSub': 'Sole, main activity, special rules',
       'qa.note': 'Activity descriptions', 'qa.noteSub': 'Inclusions, additions, exclusions', 'qa.fav': 'Favorites', 'qa.favSub': 'Your codes',
-      'news.title': 'News', 'news.all': 'All ({n})', 'home.rev2': 'CAEN Rev.2 code {c} corresponds in Rev.3 to:', 'home.recent': 'Recently viewed', 'home.clear': 'Clear', 'home.allResults': 'All results in Sections ({n})',
+      'news.title': 'News', 'news.all': 'All ({n})', 'home.rev2': 'CAEN Rev.2 code {c} corresponds in Rev.3 to:', 'home.recent': 'Recently viewed', 'home.clear': 'Clear', 'home.allResults': 'All results in CAEN ({n})',
       'upd.title': 'New version available', 'upd.go': 'Update', 'upd.skip': 'Skip',
       'upd.text': 'Version {v} of eActivitati is available on Google Play.',
       'fav.copy': 'Copy list', 'fav.share': 'Share', 'fav.copied': 'Copied!', 'fav.copiedShare': 'The list was copied; you can paste it into a message.',
@@ -2294,6 +2298,11 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
     }
     let deb;
     homeSearch.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(renderHomeSearch, 120); });
+    // butonul Acasă (bara de jos sau „‹ Acasă”): căsuța de căutare se golește și Acasă apare complet (plăci, News, căutate recent)
+    document.addEventListener('click', e => {
+      if (!(e.target.closest && e.target.closest('[data-go="home"]')) || !homeSearch.value) return;
+      clearTimeout(deb); homeSearch.value = ''; homeSearch.blur(); renderHomeSearch(); window.scrollTo(0, 0);
+    });
     homeResults.addEventListener('click', e => {
       if (e.target.closest('#homeMore')) {          // aceeași căutare, în Secțiuni (inclusiv grupe, diviziuni, secțiuni)
         const se = document.getElementById('search');
@@ -2631,7 +2640,7 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
       items.forEach(l => { const c = l.categorie || ''; (groups[c] = groups[c] || []).push(l); });
       document.getElementById('utile-linkuri').innerHTML = categorii.filter(c => groups[c.id] && groups[c.id].length).map(c => {
         const titlu = (c.titlu && (c.titlu[LANG] || c.titlu.ro)) || '';
-        return `<div class="banci-cat linkuri-cat-${esc(c.id)}">${esc(titlu)}</div><ul class="linkuri-list">${groups[c.id].map(linkuriItem).join('')}</ul>`;
+        return `<div class="banci-cat linkuri-cat-${esc(c.id)}">${esc(titlu)}</div><ul class="linkuri-list lk-${esc(c.id)}">${groups[c.id].map(linkuriItem).join('')}</ul>`;
       }).join('');
     }
     function renderUtile(){ renderCurs(); renderBanci(); renderLinkuri(); }
