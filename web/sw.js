@@ -1,6 +1,6 @@
 // Service worker pentru varianta web Android (/web/) a aplicațiilor eSense.
 // Numele memoriei și lista fișierelor de bază sunt completate de scriptul de construire.
-const CACHE = 'eactivitati_web-a724d2949a';
+const CACHE = 'eactivitati_web-bc03b461d5';
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener('install', e => {
