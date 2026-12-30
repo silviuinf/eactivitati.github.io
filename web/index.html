@@ -72,7 +72,7 @@
   .about-news .n-list{margin:0; padding-left:18px;}
   .about-news .n-item{margin:0 0 8px; line-height:1.45;} .about-news .n-item:last-child{margin:0;}
   .about-news .n-date{font-size:12px; color:var(--muted);} .about-news .n-title{font-weight:700;}
-  .about-news .n-text{margin:2px 0 0; line-height:1.45;} .about-news a{color:var(--accent);}
+  .about-news .n-text{margin:2px 0 0; line-height:1.45;} .about-news .n-text p{margin:0;} .about-news a{color:var(--accent);}
   #aboutDlg .about-close{display:block; width:calc(100% - 40px); margin:0 20px 16px; border:0; border-radius:999px; padding:10px; background:var(--accent); color:#fff; font:inherit; font-weight:700; cursor:pointer;}
   .tabs{
     max-width:1100px; margin:0 auto; display:flex; gap:4px;
@@ -415,11 +415,14 @@
   :root[data-theme="dark"] .special-buttons.qa .s-unic{background:#18263f; color:#9cc3ff;} :root[data-theme="dark"] .special-buttons.qa .s-princ{background:#173323; color:#8fd9ae;}
   :root[data-theme="dark"] .special-buttons.qa .s-interz{background:#3a1c1c; color:#ff9b8a;} :root[data-theme="dark"] .special-buttons.qa .s-autor{background:#3a2f12; color:#ffcc55;}
   /* News: aceleași știri ca în ⓘ → Noutăți (news.json de pe GitHub) */
-  .news-list{display:flex; flex-direction:column; gap:8px; margin:0 0 20px;}
-  .news-card{display:flex; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); font-size:0.78rem; line-height:1.45;}   /* ca descrierile plăcilor de pe Acasă (.qa small) */
-  .news-card .nd{flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:5px;}
-  .news-card .nt{font-weight:700; margin-bottom:2px;} .news-card .ndate{font-size:0.75rem; color:var(--muted);}
-  .news-card a{color:var(--accent); font-weight:600; font-size:0.76rem;}
+  /* cardurile arată ca la Noutăți din eAutoSense: dată, titlu, paragrafe, listă, link în text */
+  .news-list{display:flex; flex-direction:column; gap:10px; margin:0 0 20px;}
+  .news-card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); font-size:14px; line-height:1.5; overflow-wrap:anywhere;}
+  .news-card .ndate{font-size:12px; color:var(--muted);}
+  .news-card .nt{font-weight:700; font-size:16px; line-height:1.4; margin:2px 0 8px;}
+  .news-card p{margin:0 0 8px;} .news-card ul{margin:0 0 6px; padding-left:20px;} .news-card li{margin:0 0 6px; line-height:1.4;}
+  .news-card p:last-child, .news-card ul:last-child, .news-card li:last-child{margin-bottom:0;}
+  .news-card a{color:var(--accent); font-weight:600;}
   /* fișa codului */
   #sheetBg{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .2s;}
   #sheetBg.open{opacity:1; pointer-events:auto;}
@@ -1043,22 +1046,42 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
   });
 
   // Noutăți din news.json de pe GitHub Pages (se schimbă fără versiune nouă de aplicație).
-  // Format: {"version":"2026-10-15","items":[{"date":"2026-10-15","title":{"ro":"…","en":"…"},"text":{"ro":"…","en":"…"},"url":"https://…"}]}
+  // Format: {"version":"2026-10-15","items":[{"date":"2026-10-15","title":{"ro":"…","en":"…"},"body":{"ro":"…","en":"…"},"text":{"ro":"…","en":"…"},"url":"https://…"}]}
+  // "body" = markdown minimal, ca în eAutoSense: paragrafe, liste cu linii "* ", [text](url). "text" + "url" = același conținut într-un
+  // singur paragraf, pentru versiunile instalate mai vechi (și rezerva de aici, dacă lipsește "body").
   // Ultima listă descărcată se păstrează pe telefon (localStorage 'caen_news'), deci se vede și fără internet.
   const NEWS_URL = 'https://silviuinf.github.io/eactivitati.github.io/news.json';
   let NEWS = null;
   try { NEWS = JSON.parse(localStorage.getItem('caen_news') || 'null'); } catch(e) {}
   function newsTr(v){ return v && typeof v === 'object' ? (v[LANG] || v.ro || '') : (v || ''); }
   function newsEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function newsMd(src){
+    const inl = s => newsEsc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    let html = '', list = '';
+    const flush = () => { if (list) { html += '<ul>' + list + '</ul>'; list = ''; } };
+    String(src).split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+      if (l.startsWith('* ')) list += '<li>' + inl(l.slice(2)) + '</li>';
+      else { flush(); html += '<p>' + inl(l) + '</p>'; }
+    });
+    flush();
+    return html;
+  }
+  // scurt = doar primul paragraf (Acasă și ⓘ); lista completă e în ecranul News
+  function newsBody(it, scurt){
+    const body = newsTr(it.body);
+    if (body) return newsMd(scurt ? body.split('\n')[0] : body);
+    return (newsTr(it.text) ? newsMd(newsTr(it.text)) : '') +
+      (/^https?:\/\//.test(it.url || '') ? '<p><a href="' + newsEsc(it.url) + '" target="_blank" rel="noopener">' + T('news.source') + ': ' + newsEsc(new URL(it.url).hostname.replace(/^www\./, '')) + ' ↗</a></p>' : '');
+  }
+  const newsHas = it => newsTr(it.title) || newsTr(it.body) || newsTr(it.text);
   function renderNews(){
     const box = document.getElementById('aboutNews');
-    const items = NEWS && Array.isArray(NEWS.items) ? NEWS.items.filter(it => newsTr(it.title) || newsTr(it.text)) : [];
+    const items = NEWS && Array.isArray(NEWS.items) ? NEWS.items.filter(newsHas) : [];
     if (!items.length) { box.innerHTML = '<p class="empty">' + T('about.newsEmpty') + '</p>'; if (window.__caenHomeNews) window.__caenHomeNews(); return; }
     box.innerHTML = '<ul class="n-list">' + items.slice(0, 10).map(it =>
       '<li class="n-item">' + (it.date ? '<div class="n-date">' + newsEsc(it.date) + '</div>' : '') +
       (newsTr(it.title) ? '<div class="n-title">' + newsEsc(newsTr(it.title)) + '</div>' : '') +
-      (newsTr(it.text) ? '<div class="n-text">' + newsEsc(newsTr(it.text)) + '</div>' : '') +
-      (/^https?:\/\//.test(it.url || '') ? '<a href="' + newsEsc(it.url) + '" target="_blank" rel="noopener">' + T('news.source') + ': ' + newsEsc(new URL(it.url).hostname.replace(/^www\./, '')) + ' ↗</a>' : '') +
+      '<div class="n-text">' + newsBody(it, true) + '</div>' +
       '</li>').join('') + '</ul>';
     if (window.__caenHomeNews) window.__caenHomeNews();
   }
@@ -2476,18 +2499,17 @@ try { var th = localStorage.getItem('caen_theme'); if (th === 'dark' || th === '
     };
 
     // ---------- News: primele 3 știri pe Acasă, toate în ecranul News ----------
-    function newsItems(){ return NEWS && Array.isArray(NEWS.items) ? NEWS.items.filter(it => newsTr(it.title) || newsTr(it.text)) : []; }
-    const newsCard = it => `<div class="news-card"><span class="nd"></span><div>` +
+    function newsItems(){ return NEWS && Array.isArray(NEWS.items) ? NEWS.items.filter(newsHas) : []; }
+    const newsCard = (it, scurt) => `<div class="news-card">` +
       (it.date ? `<div class="ndate">${esc(it.date)}</div>` : '') +
       (newsTr(it.title) ? `<div class="nt">${esc(newsTr(it.title))}</div>` : '') +
-      (newsTr(it.text) ? `<div>${esc(newsTr(it.text))}</div>` : '') +
-      (/^https?:\/\//.test(it.url || '') ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T('news.source'))}: ${esc(new URL(it.url).hostname.replace(/^www\./, ''))} ↗</a>` : '') + `</div></div>`;
+      newsBody(it, scurt) + `</div>`;
     function renderHomeNews(){
       const items = newsItems();
       document.getElementById('homeNews').innerHTML = items.length
         ? `<div class="h-title"><span>${esc(T('news.title'))}</span>${items.length > 3 ? `<button type="button" data-go="news">${esc(T('news.all', {n: items.length}))}</button>` : ''}</div>` +
-          `<div class="news-list">${items.slice(0, 3).map(newsCard).join('')}</div>` : '';
-      document.getElementById('newsContent').innerHTML = items.length ? `<div class="news-list">${items.map(newsCard).join('')}</div>` : '';
+          `<div class="news-list">${items.slice(0, 3).map(it => newsCard(it, true)).join('')}</div>` : '';
+      document.getElementById('newsContent').innerHTML = items.length ? `<div class="news-list">${items.map(it => newsCard(it)).join('')}</div>` : '';
     }
     window.__caenHomeNews = renderHomeNews;
 
